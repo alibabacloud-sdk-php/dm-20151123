@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Dm\V20151123\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Dm\V20151123\Models\ConfigSetUpdateRequest\validationOption;
 
 class ConfigSetUpdateRequest extends Model
 {
@@ -32,16 +33,25 @@ class ConfigSetUpdateRequest extends Model
      * @var string
      */
     public $name;
+
+    /**
+     * @var validationOption
+     */
+    public $validationOption;
     protected $_name = [
         'description' => 'Description',
         'id' => 'Id',
         'ipPoolId' => 'IpPoolId',
         'isPublicChannelBackoff' => 'IsPublicChannelBackoff',
         'name' => 'Name',
+        'validationOption' => 'ValidationOption',
     ];
 
     public function validate()
     {
+        if (null !== $this->validationOption) {
+            $this->validationOption->validate();
+        }
         parent::validate();
     }
 
@@ -66,6 +76,10 @@ class ConfigSetUpdateRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->validationOption) {
+            $res['ValidationOption'] = null !== $this->validationOption ? $this->validationOption->toArray($noStream) : $this->validationOption;
         }
 
         return $res;
@@ -97,6 +111,10 @@ class ConfigSetUpdateRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['ValidationOption'])) {
+            $model->validationOption = validationOption::fromMap($map['ValidationOption']);
         }
 
         return $model;
